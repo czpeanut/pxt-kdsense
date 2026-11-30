@@ -8,7 +8,7 @@ kdsense.onFlight(FlightEvent.Star, function () {
 kdsense.onFlight(FlightEvent.Crash, function () {
     basic.showIcon(IconNames.Skull)
 })
-kdsense.onCommand(function (指令) {
-    if (指令 == "end") basic.showIcon(IconNames.Happy)
+kdsense.onCommand(function () {
+    if (kdsense.command() == "end") basic.showIcon(IconNames.Happy)
 })
 basic.showNumber(kdsense.distance())

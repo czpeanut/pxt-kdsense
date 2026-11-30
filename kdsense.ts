@@ -24,13 +24,15 @@ namespace kdsense {
     let sonarOn = false
     let loopOn = false
     let flightHandlers: (() => void)[] = [null, null, null, null]
-    let cmdHandler: (cmd: string) => void = null
+    let cmdHandler: () => void = null
+    let lastCmd = ""
     const WORDS = ["star", "ring", "crash", "end"]
 
     function dispatch(msg: string): void {
         const i = WORDS.indexOf(msg)
         if (i >= 0 && flightHandlers[i]) flightHandlers[i]()
-        if (cmdHandler) cmdHandler(msg)
+        lastCmd = msg
+        if (cmdHandler) cmdHandler()
     }
 
     function ensure(): void {
@@ -124,10 +126,17 @@ namespace kdsense {
      * 收到網頁傳來的指令（# 前面的文字）。用這塊代替「當藍牙串口收到 #」，接收端才不會被擋住
      */
     //% blockId=kdsense_on_cmd block="當收到網頁指令" group="一般版：自己拼" weight=40
-    //% draggableParameters="reporter"
-    export function onCommand(handler: (指令: string) => void): void {
+    export function onCommand(handler: () => void): void {
         ensure()
         cmdHandler = handler
+    }
+
+    /**
+     * 剛剛收到的網頁指令（例如 star、ring、crash、end）
+     */
+    //% blockId=kdsense_last_cmd block="收到的指令" group="一般版：自己拼" weight=35
+    export function command(): string {
+        return lastCmd
     }
 
     /**

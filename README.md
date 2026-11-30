@@ -15,7 +15,7 @@ MakeCode → 擴展 → 在搜尋框貼上 `https://github.com/czpeanut/pxt-kdse
 | 版本 | 積木 |
 |---|---|
 | 低年級：一塊做完 | 啟動飛行遙控、把傾斜傳給網頁、用 A／B 鍵當油門、用超音波當油門、當飛行島傳來［星星／圓環／撞到／結束］ |
-| 一般版：自己拼 | 啟動酷丁狐連線、當收到網頁指令（指令）、超音波距離（公分） |
+| 一般版：自己拼 | 啟動酷丁狐連線、當收到網頁指令、收到的指令、超音波距離（公分） |
 
 一般版其他部分用 MakeCode 內建的藍牙積木自己拼（`藍牙串口 寫入數值`），但有兩個地方一定要用這個擴展的積木：
 
@@ -54,10 +54,10 @@ bluetooth.onBluetoothConnected(function () {
 bluetooth.onBluetoothDisconnected(function () {
     basic.showIcon(IconNames.No)
 })
-kdsense.onCommand(function (指令) {
-    if (指令 == "star") {
+kdsense.onCommand(function () {
+    if (kdsense.command() == "star") {
         basic.showIcon(IconNames.Diamond)
-    } else if (指令 == "crash") {
+    } else if (kdsense.command() == "crash") {
         basic.showIcon(IconNames.Skull)
     }
 })
