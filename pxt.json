@@ -1,0 +1,35 @@
+{
+    "name": "pxt-kdsense",
+    "version": "0.1.0",
+    "description": "主題2 聲音與感應：第五課飛行島積木，內含酷丁狐連線接收端（第六～八課網頁用）",
+    "license": "MIT",
+    "dependencies": {
+        "core": "*",
+        "bluetooth": "*",
+        "settings": "*"
+    },
+    "files": [
+        "README.md",
+        "link.ts",
+        "kdsense.ts"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "yotta": {
+        "config": {
+            "microbit-dal": {
+                "bluetooth": {
+                    "open": 1,
+                    "whitelist": 0,
+                    "security_level": null
+                }
+            }
+        }
+    },
+    "supportedTargets": [
+        "microbit"
+    ],
+    "preferredEditor": "blocksprj",
+    "icon": "icon.png"
+}
